@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interview Cheat Sheet</title>
+    <meta name="description" content="JavaScript Cheat Sheet for interview preparation">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <section class="hero">
+            <div>
+                <div class="eyebrow">
+                    <span class="dot"></span>Interview-ready reference
+                </div>
+                <h1>JavaScript, at a glance.</h1>
+                <p class="lead">
+                    The essential concepts, patterns, and gotchas to review before a
+                    front-end technical interview.
+                </p>
+            </div>
+            <div class="heroCard">
+                <strong>10</strong><span>high-signal topics<br />from scope to async</span>
+            </div>
+        </section>
+        <div class="controls" aria-label="Cheat sheet controls">
+            <input id="search" class="search" type="search" placeholder="Search concepts or code…"
+                aria-label="Search cheat sheet" />
+            <button class="filter active" data-filter="all">All</button><button class="filter"
+                data-filter="core">Core</button><button class="filter" data-filter="browser">Browser</button><button
+                class="filter" data-filter="advanced">Advanced</button>
+        </div>
+        <section class="grid" id="grid">
+            <article class="card" data-category="core" data-search="variables let const var scope block function">
+                <div class="cardHead">
+                    <h2>Variables & scope</h2>
+                    <span class="num">01</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Prefer <code>const</code>; use <code>let</code> when reassignment
+                        is required. Avoid <code>var</code> in modern code.
+                    </p>
+                    <pre><span class="kw">const</span> name = <span class="str">'Ada'</span>;
+<span class="kw">let</span> score = 0;
+{ <span class="kw">let</span> local = <span class="fn">true</span>; }</pre>
+                    <div class="tip">
+                        Lexical scope is determined by where code is written.
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-category="core"
+                data-search="functions declaration expression arrow this hoisting">
+                <div class="cardHead">
+                    <h2>Functions</h2>
+                    <span class="num">02</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Declarations are fully hoisted. Arrow functions have lexical
+                        <code>this</code> and cannot be constructors.
+                    </p>
+                    <pre><span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+<span class="kw">const</span> double = n =&gt; n * 2;</pre>
+                </div>
+            </article>
+            <article class="card" data-category="core"
+                data-search="objects arrays map filter reduce spread destructuring">
+                <div class="cardHead">
+                    <h2>Objects & arrays</h2>
+                    <span class="num">03</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Use destructuring and non-mutating array methods to keep
+                        transformations clear.
+                    </p>
+                    <pre><span class="kw">const</span> { id, title } = post;
+<span class="kw">const</span> active = users
+  .<span class="fn">filter</span>(u =&gt; u.active)
+  .<span class="fn">map</span>(u =&gt; u.name);</pre>
+                </div>
+            </article>
+            <article class="card" data-category="browser"
+                data-search="dom queryselector event listener click form browser">
+                <div class="cardHead">
+                    <h2>DOM & events</h2>
+                    <span class="num">04</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Select elements with CSS selectors and attach behavior with event
+                        listeners.
+                    </p>
+                    <pre><span class="kw">const</span> button = document.<span class="fn">querySelector</span>(<span class="str">'#save'</span>);
+button.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, save);</pre>
+                    <div class="tip">Use event delegation for dynamic lists.</div>
+                </div>
+            </article>
+            <article class="card" data-category="advanced" data-search="async promise await event loop microtask fetch">
+                <div class="cardHead">
+                    <h2>Async JavaScript</h2>
+                    <span class="num">05</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        <code>async</code> functions return promises.
+                        <code>await</code> pauses only that function—not the thread.
+                    </p>
+                    <pre><span class="kw">async function</span> <span class="fn">loadUser</span>(id) {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/users/${id}`</span>);
+  <span class="kw">return</span> res.<span class="fn">json</span>();
+}</pre>
+                </div>
+            </article>
+            <article class="card" data-category="advanced" data-search="try catch throw error handling finally">
+                <div class="cardHead">
+                    <h2>Error handling</h2>
+                    <span class="num">06</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Throw meaningful errors near the cause; catch them where recovery
+                        or reporting is possible.
+                    </p>
+                    <pre><span class="kw">try</span> {
+  <span class="kw">await</span> <span class="fn">submit</span>();
+} <span class="kw">catch</span> (error) {
+  console.<span class="fn">error</span>(error.message);
+}</pre>
+                </div>
+            </article>
+            <article class="card" data-category="advanced" data-search="closure lexical scope private state">
+                <div class="cardHead">
+                    <h2>Closures</h2>
+                    <span class="num">07</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        A function remembers variables from the scope where it was
+                        created.
+                    </p>
+                    <pre><span class="kw">function</span> <span class="fn">counter</span>() {
+  <span class="kw">let</span> n = 0;
+  <span class="kw">return</span> () =&gt; ++n;
+}</pre>
+                </div>
+            </article>
+            <article class="card" data-category="advanced" data-search="equality truthy falsy null undefined strict">
+                <div class="cardHead">
+                    <h2>Equality & coercion</h2>
+                    <span class="num">08</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Use strict equality by default. Know the six falsy primitives:
+                        <code>false</code>, <code>0</code>, <code>''</code>,
+                        <code>null</code>, <code>undefined</code>, and <code>NaN</code>.
+                    </p>
+                    <pre>0 === <span class="str">'0'</span>  <span class="kw">// false</span>
+<span class="fn">Boolean</span>([]) <span class="kw">// true</span></pre>
+                </div>
+            </article>
+            <article class="card" data-category="core"
+                data-search="es6 template literal destructuring spread rest optional chaining nullish">
+                <div class="cardHead">
+                    <h2>Modern syntax</h2>
+                    <span class="num">09</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        Template literals, spread, optional chaining, and nullish
+                        coalescing reduce boilerplate.
+                    </p>
+                    <pre><span class="kw">const</span> label = <span class="str">`${user?.name ?? 'Guest'}`</span>;
+<span class="kw">const</span> next = { ...state, ready: <span class="fn">true</span> };</pre>
+                </div>
+            </article>
+            <article class="card" data-category="core"
+                data-search="algorithm maximum product three integers negative sort coding challenge">
+                <div class="cardHead">
+                    <h2>Interview pattern</h2>
+                    <span class="num">10</span>
+                </div>
+                <div class="cardBody">
+                    <p>
+                        For maximum product of three, compare the three largest values
+                        with the largest value times the two smallest.
+                    </p>
+                    <pre>a.<span class="fn">sort</span>((x,y) =&gt; x-y);
+<span class="kw">return</span> Math.<span class="fn">max</span>(
+ a[0]*a[1]*a.at(-1),
+ a.at(-3)*a.at(-2)*a.at(-1)
+);</pre>
+                </div>
+            </article>
+        </section>
+        <div class="empty" id="empty">
+            No matching concepts. Try a broader search.
+        </div>
+        <footer class="footer">
+            <span>Built for focused review—not memorization.</span><span>Tip: press <span class="kbd">/</span> to
+                search</span>
+        </footer>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
